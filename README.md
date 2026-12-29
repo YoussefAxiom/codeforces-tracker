@@ -42,3 +42,10 @@ The file that comes with the program has 12 sample rows. Replace them with your 
 - Counting with `map`: `map<int, int>` for ratings and `map<string, int>` for tags.
 - Sorting a `vector` of pairs with a lambda comparator, so the most solved tags come first.
 - Printing a simple bar chart from counts, and handling the edge cases (empty file, missing columns, bad lines, no rated problems).
+
+## Interview question
+
+**Why read the CSV header instead of assuming the columns are in a fixed order?**
+
+Because a real export can reorder or add columns, and a fixed-order parser silently reads the wrong field instead of failing. Reading the header once and mapping each name to its index makes the program work with any column order and makes a missing column an error you can see.
+
